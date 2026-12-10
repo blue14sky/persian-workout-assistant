@@ -16,7 +16,8 @@ class LandingTests(TestCase):
         self.assertContains(landing, 'href="/profile/"')
         profile = self.client.get(reverse("profile"))
         self.assertEqual(profile.status_code, 200)
-        self.assertContains(profile, "صفحه کاربری به‌زودی آماده می‌شود.")
+        self.assertContains(profile, "پروفایل کاربری")
+        self.assertContains(profile, "اطلاعات نمونه")
 
     def test_health_stays_healthy(self):
         self.assertEqual(self.client.get("/health/").json(), {"status": "ok"})
