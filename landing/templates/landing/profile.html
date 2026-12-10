@@ -5,22 +5,190 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1015">
-  <title>صفحه کاربری | فیتو</title>
+  <meta name="description" content="نمونه اولیه صفحه کاربری فیتو">
+  <title>پروفایل من | فیتو</title>
   <link rel="icon" type="image/svg+xml" href="{% static 'landing/icon.svg' %}">
   <link rel="stylesheet" href="{% static 'landing/styles.css' %}">
+  <style>
+    :root{--p-bg:#0b1015;--p-card:#141f23;--p-card-2:#1a292b;--p-line:#2a3b3e;--p-accent:#b9f46d;--p-muted:#a3b5b3}
+    .profile-page{min-height:100vh;background:radial-gradient(ellipse at 12% 2%,#25433244,transparent 36%),var(--p-bg);color:#f2f6f1}
+    .profile-shell{width:min(1190px,calc(100% - 44px));margin:auto}
+    .profile-topbar{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #ffffff15}
+    .profile-topbar .brand{font-size:27px}
+    .profile-back{display:inline-flex;align-items:center;gap:9px;color:#c2d0cb;font-size:13px;border:1px solid var(--p-line);border-radius:100px;padding:8px 17px}
+    .profile-back:hover{color:var(--p-accent);border-color:var(--p-accent)}
+    .profile-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:39px 0 25px}
+    .profile-heading h1{font-size:clamp(28px,4vw,40px);margin:7px 0 0;letter-spacing:-.7px}
+    .profile-heading p{color:var(--p-muted);margin:6px 0 0;font-size:13px}
+    .prototype-chip{color:#f1dd9c;border:1px solid #807043;background:#63512630;border-radius:100px;padding:6px 13px;font-size:11px;white-space:nowrap}
+    .profile-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start;padding-bottom:70px}
+    .profile-side,.profile-card{background:var(--p-card);border:1px solid var(--p-line);border-radius:23px}
+    .profile-side{padding:24px;position:sticky;top:20px}
+    .avatar-large{width:85px;height:85px;margin:0 auto 15px;border-radius:25px;background:linear-gradient(145deg,#b9f46d,#57843c);color:#10210e;display:grid;place-items:center;font-size:31px;font-weight:900;box-shadow:0 12px 35px #b9f46d19}
+    .side-name{text-align:center;font-size:19px;font-weight:800;margin:0}
+    .side-sub{text-align:center;font-size:11px;color:var(--p-muted);margin:5px 0 22px}
+    .member-label{display:block;width:max-content;margin:auto;color:var(--p-accent);font-size:11px;background:#b9f46d16;border:1px solid #50783b;border-radius:100px;padding:4px 11px}
+    .side-menu{margin-top:24px;padding-top:20px;border-top:1px solid var(--p-line);display:grid;gap:8px}
+    .side-menu a{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:12px;color:#afc0bb;font-size:13px}
+    .side-menu a[aria-current="page"]{background:#b9f46d17;color:var(--p-accent);font-weight:800}
+    .side-menu a:not([aria-current]):hover{background:#ffffff0b}
+    .side-menu svg,.card-icon svg,.session-icon svg{height:20px;width:20px}
+    .profile-main{display:grid;gap:20px;min-width:0}
+    .overview-banner{background:linear-gradient(115deg,#273e2c,#172923 70%);border:1px solid #486148;border-radius:23px;padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:18px;overflow:hidden}
+    .overview-banner h2{font-size:23px;line-height:1.55;margin:5px 0}
+    .overview-banner p{font-size:12px;color:#b8cdbb;margin:0}
+    .banner-figure{font-size:64px;color:var(--p-accent);opacity:.85;line-height:1}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .stat-card{background:var(--p-card);border:1px solid var(--p-line);border-radius:19px;padding:19px}
+    .stat-title{font-size:12px;color:var(--p-muted)}
+    .stat-value{display:block;font-size:32px;font-weight:900;line-height:1.4;margin-top:8px}
+    .stat-value small{font-size:12px;font-weight:500;color:#aabbb5}
+    .stat-foot{font-size:11px;color:var(--p-accent)}
+    .profile-card{padding:24px}
+    .card-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+    .card-heading h2{margin:0;font-size:19px}
+    .card-heading p{font-size:11px;color:var(--p-muted);margin:4px 0 0}
+    .edit-button{border:1px solid #5b8250;background:#b9f46d12;color:var(--p-accent);border-radius:11px;padding:8px 14px;font-weight:700;font-size:12px}
+    .edit-button:hover{background:#b9f46d23}
+    .profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .profile-fields label{display:grid;gap:8px;font-size:12px;color:#9eb2ad}
+    .profile-fields input,.profile-fields select{width:100%;border:1px solid var(--p-line);border-radius:12px;background:#10191d;color:#eef6ec;padding:12px 14px;min-width:0;font:inherit;font-size:13px;outline:none}
+    .profile-fields input:disabled,.profile-fields select:disabled{opacity:1;color:#dce7df;cursor:default}
+    .profile-fields input:not(:disabled):focus,.profile-fields select:not(:disabled):focus{border-color:var(--p-accent)}
+    .profile-fields input[name="email"]{direction:ltr;text-align:right}
+    .form-actions{display:none;justify-content:flex-end;gap:10px;margin-top:20px}
+    .form-actions.is-visible{display:flex}
+    .small-btn{padding:9px 18px;font-size:12px;border-radius:11px;border:1px solid var(--p-line);background:#243236;color:#eaf4ea}
+    .small-btn.primary{background:var(--p-accent);color:#172112;border-color:var(--p-accent);font-weight:800}
+    .goals-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0 10px;font-size:13px}
+    .goals-row strong{color:var(--p-accent)}
+    .goal-bar{height:9px;border-radius:20px;background:#314240;overflow:hidden}
+    .goal-bar span{display:block;width:60%;height:100%;background:var(--p-accent);border-radius:20px}
+    .goal-hint{margin:12px 0 0;font-size:11px;color:var(--p-muted)}
+    .session-list{display:grid;gap:0}
+    .session-item{display:flex;align-items:center;gap:15px;padding:14px 0;border-top:1px solid var(--p-line)}
+    .session-item:first-child{border-top:0;padding-top:0}
+    .session-icon{width:43px;height:43px;display:grid;place-items:center;flex:none;border-radius:13px;background:#b9f46d14;color:var(--p-accent)}
+    .session-copy{flex:1}
+    .session-copy strong{font-size:13px}
+    .session-copy small{display:block;color:var(--p-muted);font-size:11px;margin-top:2px}
+    .session-status{color:var(--p-accent);font-size:11px}
+    .demo-note{font-size:11px;color:#98aba6;margin:0}
+    .profile-toast{position:fixed;bottom:24px;left:24px;background:#253b2d;color:#d9ffcb;border:1px solid #5f8954;border-radius:13px;padding:11px 17px;font-size:12px;box-shadow:0 15px 40px #0008;z-index:40}
+    .profile-toast[hidden]{display:none}
+    @media(max-width:850px){.profile-layout{grid-template-columns:1fr}.profile-side{position:static;display:flex;align-items:center;gap:20px;flex-wrap:wrap}.avatar-large{width:65px;height:65px;margin:0;font-size:24px}.side-name,.side-sub{text-align:right}.side-sub{margin:0}.member-label{margin:0}.side-menu{width:100%;display:flex;margin:0;padding-top:12px;gap:5px;flex-wrap:wrap}.side-menu a{padding:7px 12px}}
+    @media(max-width:550px){.profile-shell{width:calc(100% - 28px)}.profile-topbar{min-height:72px}.profile-heading{align-items:flex-start;flex-direction:column;margin:26px 0 18px}.profile-side,.profile-card{padding:19px}.overview-banner{padding:21px}.overview-banner h2{font-size:19px}.banner-figure{font-size:42px}.stats-grid{gap:8px}.stat-card{padding:12px;border-radius:14px}.stat-value{font-size:25px}.stat-title,.stat-foot{font-size:10px}.profile-fields{grid-template-columns:1fr}.session-status{font-size:10px}}
+  </style>
 </head>
-<body>
-  <div class="page-wrap">
-    <header class="site-header container">
+<body class="profile-page">
+  <div class="profile-shell">
+    <header class="profile-topbar">
       <a class="brand" href="/" aria-label="فیتو، صفحه اصلی"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>فیتو<span class="brand-dot">.</span></span></a>
-      <a class="nav-cta" href="/">بازگشت به خانه</a>
+      <a class="profile-back" href="/">↗ بازگشت به سایت</a>
     </header>
-    <main class="profile-placeholder container">
-      <span class="section-label">صفحه کاربری</span>
-      <h1>صفحه کاربری به‌زودی آماده می‌شود.</h1>
-      <p>در حال حاضر امکان ورود و مدیریت حساب کاربری فعال نیست. از صفحه اصلی می‌توانید برای اطلاع‌رسانی نسخه آزمایشی ثبت‌نام کنید.</p>
-      <a href="/#early-access" class="btn btn-primary">خبرم کن</a>
-    </main>
+    <div class="profile-heading">
+      <div>
+        <span class="section-label">فضای شخصی شما</span>
+        <h1>پروفایل کاربری</h1>
+        <p>اطلاعات فردی و نمایی از مسیر تمرینت، یک‌جا و مرتب.</p>
+      </div>
+      <span class="prototype-chip">پیش‌نمایش طراحی · اطلاعات نمونه</span>
+    </div>
+    <div class="profile-layout">
+      <aside class="profile-side" aria-label="منوی حساب کاربری">
+        <div class="avatar-large" aria-hidden="true">م</div>
+        <div>
+          <p class="side-name" data-preview-name>مهدی احمدی</p>
+          <p class="side-sub">ورزشکار فیتو · عضو نمونه</p>
+        </div>
+        <span class="member-label">✦ شروع مسیر بهتر</span>
+        <nav class="side-menu" aria-label="بخش‌های پروفایل">
+          <a href="#personal" aria-current="page">◉ اطلاعات شخصی</a>
+          <a href="#goals">◎ هدف‌های من</a>
+          <a href="#recent">▤ فعالیت اخیر</a>
+        </nav>
+      </aside>
+      <main class="profile-main" id="main">
+        <section class="overview-banner">
+          <div>
+            <span class="section-label">خوش اومدی، قهرمان! 👋</span>
+            <h2>هر تمرین، یک قدم جلوتر.</h2>
+            <p>پیشرفت از تکرارهای کوچیک شروع می‌شه.</p>
+          </div>
+          <span class="banner-figure" aria-hidden="true">↗</span>
+        </section>
+        <section class="stats-grid" aria-label="آمار تمرین نمونه">
+          <div class="stat-card"><span class="stat-title">جلسات تمرین</span><strong class="stat-value">۱۲ <small>جلسه</small></strong><span class="stat-foot">از شروع مسیر</span></div>
+          <div class="stat-card"><span class="stat-title">این هفته</span><strong class="stat-value">۳ <small>جلسه</small></strong><span class="stat-foot">از هدف ۵ جلسه‌ای</span></div>
+          <div class="stat-card"><span class="stat-title">پیوستگی</span><strong class="stat-value">۴ <small>هفته</small></strong><span class="stat-foot">ادامه بده!</span></div>
+        </section>
+        <section class="profile-card" id="personal">
+          <div class="card-heading">
+            <div><h2>اطلاعات شخصی</h2><p>این فرم صرفاً برای نمایش نمونه طراحی است.</p></div>
+            <button type="button" class="edit-button" id="edit-profile">ویرایش اطلاعات ✎</button>
+          </div>
+          <form id="preview-form" autocomplete="off">
+            <div class="profile-fields">
+              <label>نام و نام خانوادگی<input name="name" value="مهدی احمدی" maxlength="70" required disabled></label>
+              <label>ایمیل<input name="email" type="email" value="mahdi@example.com" maxlength="254" required disabled></label>
+              <label>سن<input name="age" type="number" value="۲۸" min="10" max="110" disabled></label>
+              <label>سطح تمرین<select name="level" disabled><option>مبتدی</option><option selected>متوسط</option><option>پیشرفته</option></select></label>
+            </div>
+            <div class="form-actions" id="form-actions">
+              <button type="button" class="small-btn" id="cancel-profile">انصراف</button>
+              <button type="submit" class="small-btn primary">ذخیره در پیش‌نمایش</button>
+            </div>
+          </form>
+        </section>
+        <section class="profile-card" id="goals">
+          <div class="card-heading"><div><h2>هدف تمرینی این هفته</h2><p>یک تصویر ساده از میزان پیشرفت</p></div><span class="member-label">۶۰٪ تکمیل</span></div>
+          <div class="goals-row"><span>۳ جلسه انجام‌شده از ۵ جلسه</span><strong>۳ / ۵</strong></div>
+          <div class="goal-bar" role="progressbar" aria-label="پیشرفت هدف هفتگی" aria-valuenow="3" aria-valuemin="0" aria-valuemax="5"><span></span></div>
+          <p class="goal-hint">فقط دو جلسه دیگه تا هدف این هفته باقی مونده.</p>
+        </section>
+        <section class="profile-card" id="recent">
+          <div class="card-heading"><div><h2>آخرین تمرین‌ها</h2><p>نمای آزمایشی سابقه فعالیت</p></div></div>
+          <div class="session-list">
+            <div class="session-item"><span class="session-icon">✓</span><div class="session-copy"><strong>بالاتنه · سینه و پشت بازو</strong><small>شنبه، ۱۵ آذر · ۵ حرکت</small></div><span class="session-status">تکمیل‌شده</span></div>
+            <div class="session-item"><span class="session-icon">✓</span><div class="session-copy"><strong>پایین‌تنه · پا</strong><small>پنجشنبه، ۱۳ آذر · ۶ حرکت</small></div><span class="session-status">تکمیل‌شده</span></div>
+            <div class="session-item"><span class="session-icon">✓</span><div class="session-copy"><strong>بالاتنه · پشت و جلو بازو</strong><small>سه‌شنبه، ۱۱ آذر · ۵ حرکت</small></div><span class="session-status">تکمیل‌شده</span></div>
+          </div>
+        </section>
+        <p class="demo-note">این صفحه یک الگوی بصری است. داده‌ها ساختگی‌اند و به کاربر واقعی، پایگاه داده یا سیستم احراز هویت متصل نیستند.</p>
+      </main>
+    </div>
   </div>
+  <div class="profile-toast" id="profile-toast" role="status" hidden></div>
+  <script>
+    (() => {
+      const form = document.getElementById('preview-form');
+      const edit = document.getElementById('edit-profile');
+      const cancel = document.getElementById('cancel-profile');
+      const actions = document.getElementById('form-actions');
+      const fields = [...form.querySelectorAll('input,select')];
+      const toast = document.getElementById('profile-toast');
+      let saved = fields.map(field => field.value);
+      function mode(active) {
+        fields.forEach(field => {field.disabled = !active});
+        actions.classList.toggle('is-visible', active);
+        edit.hidden = active;
+        if(active) fields[0].focus();
+      }
+      edit.addEventListener('click', () => mode(true));
+      cancel.addEventListener('click', () => {
+        fields.forEach((field, index) => {field.value = saved[index]});
+        mode(false);
+      });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        saved = fields.map(field => field.value);
+        document.querySelectorAll('[data-preview-name]').forEach(node => {node.textContent = fields[0].value});
+        mode(false);
+        toast.textContent = 'اطلاعات فقط در این پیش‌نمایش تغییر کرد؛ روی سرور ذخیره نشد.';
+        toast.hidden = false;
+      });
+    })();
+  </script>
 </body>
 </html>
