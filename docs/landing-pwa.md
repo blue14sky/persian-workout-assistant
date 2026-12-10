@@ -28,6 +28,12 @@ curl -I -H 'Host: workout.webigram.ir' http://127.0.0.1/
 curl -i -H 'Host: workout.webigram.ir' http://127.0.0.1/manifest.webmanifest
 ```
 
+## Deployment verification notes
+
+The main-branch deployment workflow validates that the web container has **no published host ports**, by inspecting Docker's network port bindings instead of calling `docker port` for an unpublished port (which prints an error). The service remains reachable internally via `public_proxy` at `workout-fito:8000`.
+
+The profile navigation test in `landing/tests.py` checks the current prototype heading and sample-data label, not the removed `coming soon` placeholder. This prevents a false failure after updating the profile design. Run `python manage.py test landing --noinput` after any profile text changes.
+
 ## PWA prerequisite
 Browsers require HTTPS (or localhost) to register service workers and offer installation. The current `workout.webigram.ir` Nginx config is **HTTP-only**. Landing functionality works on HTTP, but PWA installation and offline behavior will require a valid TLS certificate and HTTPS vhost before public release. SVG icons are included; PNG icons may improve platform compatibility later.
 
