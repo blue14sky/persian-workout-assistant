@@ -28,7 +28,17 @@
         <a href="#why-fito">چرا فیتو؟</a>
         <a href="#faq">سؤال‌های رایج</a>
       </nav>
-      <a class="nav-cta" href="#early-access">خبرم کن <span aria-hidden="true">↗</span></a>
+      <div class="header-actions">
+        <a class="nav-cta" href="#early-access">خبرم کن <span aria-hidden="true">↗</span></a>
+        <div class="profile-menu">
+          <button type="button" class="profile-trigger" aria-label="پروفایل" aria-haspopup="true" aria-controls="profile-dropdown" title="پروفایل">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+          </button>
+          <div class="profile-dropdown" id="profile-dropdown">
+            <a href="{% url 'profile' %}">ورود به صفحه کاربری</a>
+          </div>
+        </div>
+      </div>
     </header>
 
     <main id="main">
