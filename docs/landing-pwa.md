@@ -4,6 +4,7 @@ The home route (`/`) renders the Persian RTL mobile-first Fito landing page. It 
 
 ## Routes
 - `/`: public landing page
+- `/profile/`: static, sample-data Persian RTL profile UI prototype (no authentication or persistence)
 - `/join/`: POST-only early-access signup (Django CSRF protected)
 - `/health/`: health endpoint; returns `{"status":"ok"}`
 - `/manifest.webmanifest`: PWA manifest
@@ -29,3 +30,13 @@ curl -i -H 'Host: workout.webigram.ir' http://127.0.0.1/manifest.webmanifest
 
 ## PWA prerequisite
 Browsers require HTTPS (or localhost) to register service workers and offer installation. The current `workout.webigram.ir` Nginx config is **HTTP-only**. Landing functionality works on HTTP, but PWA installation and offline behavior will require a valid TLS certificate and HTTPS vhost before public release. SVG icons are included; PNG icons may improve platform compatibility later.
+
+## Profile UI prototype
+
+The `/profile/` page is a **visual starting point**, not a working account area. It is implemented only in `landing/templates/landing/profile.html`, with page-scoped CSS and JavaScript so no application-wide design, authentication, database models, or deployment configuration are changed.
+
+The sample profile contains personal details, illustrative workout statistics, a weekly goal progress bar, and recent training sessions. “Edit information” allows temporary editing in the browser page only; the submit handler does not send data to the server or store it. Refreshing the page resets the sample values. All people, statistics, and workout logs on this page are fictional.
+
+Before implementing real user accounts, explicitly agree on registration/login method, user model, stored fields, workout data sources, and permissions. Do not treat the mock figures or sample data as real training history.
+
+Workflow: develop on `feat/profile-ui-prototype`, document the behavior here, then merge into `main` to trigger the normal main-branch deployment workflow. The branch itself does not change CI/CD configuration.
