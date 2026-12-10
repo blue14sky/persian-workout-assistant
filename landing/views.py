@@ -15,6 +15,10 @@ def home(request):
     return render(request, "landing/index.html")
 
 
+def profile(request):
+    return render(request, "landing/profile.html")
+
+
 @require_POST
 def signup(request):
     # Honeypot: silent response for obvious automated submissions.
