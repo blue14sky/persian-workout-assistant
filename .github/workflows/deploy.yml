@@ -59,7 +59,7 @@ jobs:
           # Application must not publish the internal port on the host.
           container_id="$(docker compose ps -q web)"
           test -n "$container_id"
-          test -z "$(docker port "$container_id" 8000/tcp)"
+          test -z "$(docker inspect --format '{{range $port, $bindings := .NetworkSettings.Ports}}{{if $bindings}}{{$port}}{{end}}{{end}}' "$container_id")"
           ready=0
           for attempt in $(seq 1 30); do
             if docker compose exec -T web python -c "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8000/health/', timeout=3).status == 200" >/dev/null 2>&1; then
